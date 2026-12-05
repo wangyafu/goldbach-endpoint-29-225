@@ -1,8 +1,6 @@
 # GitHub Discussions (`Show and Tell`) 说明贴草稿
 
 > 推荐发帖位置：`https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/new?category=show-and-tell`
->
-> 发布前将 `<YOUR_GITHUB_REPO_URL>` 替换为推送后的公开 GitHub 仓库地址（例如 `https://github.com/<username>/goldbach-endpoint-29-225`）。
 
 ---
 
@@ -11,7 +9,7 @@
 
 **正文**：
 
-**定位与边界声明**：本帖面向社区分享一项独立完成的 Lean 4 形式化成果，**不声称证明逐点强哥德巴赫猜想，也不领取/占用平台任何任务租约**。本工程锁定工具链为 `Lean v4.33.1`（与主站 `v4.36.0` 不同），且依赖锁定上游的 `goldbach-frontier`（含 `grh-compact` 与 DS6 证书），因此暂以独立外部仓库与预编译复核包形式公开，供维护者与同行独立核查及讨论模块复用。
+分享一项已完成 Lean 4 端到端内核验收的强哥德巴赫例外集形式化成果：精确指数 $t = 29/225 = 0.12888\ldots$ 的无 $\varepsilon$ 端点定理及一致增长阶加性能量下界。完整源码、审计脚本与状态报告已公开至 [`wangyafu/goldbach-endpoint-29-225`](https://github.com/wangyafu/goldbach-endpoint-29-225)（工具链锁定 `Lean v4.33.1`，基于锁定上游 `goldbach-frontier` 的 `grh-compact` 零点定理与 DS6 有理证书）。
 
 ---
 
@@ -47,7 +45,7 @@ GoldbachT12.B1.endpoint_29_225 : Endpoint.SumEndpoint (29 / 225)
    $$E_k(A) \ge \frac{|A|^{2k}}{X^{29/225} L(X)^{C+11k}}.$$
    若 $A \subseteq S_b(X) \cap [X, 5X/4]$，分母对数指数可改进为 $C+10k$。
 
-为便于审阅者核对定义无空真，核心展开定义如下（摘自 `GoldbachT12/Core.lean`、`Endpoint/Targets.lean`、`Endpoint/GrowthParameters.lean`、`L17_L23_EndpointMain.lean`、`B1/SumEndpointModel.lean`）：
+核心展开定义如下（摘自 `GoldbachT12/Core.lean`、`Endpoint/Targets.lean`、`Endpoint/GrowthParameters.lean`、`L17_L23_EndpointMain.lean`、`B1/SumEndpointModel.lean`）：
 
 ```lean
 def logScale (X : ℝ) : ℝ := 1 + Real.log (2 * X)
@@ -137,7 +135,7 @@ B1 的上游 DS6 证书体量较大（个别模块编译峰值内存约 11 GiB�
 
 ## 6. 复核材料索引与开放讨论
 
-- **源码仓库与状态报告**：`<YOUR_GITHUB_REPO_URL>` · `<YOUR_GITHUB_REPO_URL>/blob/main/docs/FORMALIZATION_STATUS.md`
+- **源码仓库与状态报告**：[`wangyafu/goldbach-endpoint-29-225`](https://github.com/wangyafu/goldbach-endpoint-29-225) · [完整形式化状态报告](https://github.com/wangyafu/goldbach-endpoint-29-225/blob/main/docs/FORMALIZATION_STATUS.md) · [B1 技术勘察与桥接记录](https://github.com/wangyafu/goldbach-endpoint-29-225/blob/main/docs/B1_PLAN.md)
 - **Colab 验收与 Linux 预编译复核包**（Google Drive，均附 SHA-256 校验，可用仓库内 `scripts/setup_b1_upstream.py --unpack-linux-caches` + `scripts/verify.sh --audit-only` 一键校验）：
   - [Colab 验收日志](https://drive.google.com/file/d/1bLDQ6VU8XOdIPwDA3qrDhj0FAWmw9Hqz/view) · [源码和完整日志](https://drive.google.com/file/d/1Tk4uS8S8UPVGhrpNe3IvlHQ04o_PXSb-/view)
   - [B1 与 T12 项目产物](https://drive.google.com/file/d/1M1TC8m9BePyptUDlnvu5xGTKQjU1crtj/view) · [SHA-256 清单](https://drive.google.com/file/d/1I5UmxGjKF23d2OHQvoectZItn2VOBkbN/view) · [构建文件夹](https://drive.google.com/drive/folders/1JZkG5xEd2aZNqcpBxILWCQ632ajnepty)
