@@ -1,0 +1,10 @@
+/.lake/
+/b1/.lake/
+/b1/lake-manifest.json
+/.upstream/
+/work/
+/cache-downloads/
+*.log
+.DS_Store
+__pycache__/
+*.pyc

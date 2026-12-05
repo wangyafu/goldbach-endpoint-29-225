@@ -1,0 +1,123 @@
+name = "goldbach_frontier"
+version = "0.1.0"
+# Opt-in targets: defaultTargets only builds the lightweight statement-only
+# challenge file so `lake build` does not inadvertently start a multi-hour
+# rebuild of thousands of certificate modules. Use explicit targets or
+# `scripts/build.sh` to compile specific theorems or closures.
+defaultTargets = ["GoldbachChallenge"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+# --- Opt-in Goldbach targets ---
+
+[[lean_lib]]
+name = "GoldbachChallenge"
+srcDir = "lean"
+roots = ["Goldbach.Challenge"]
+
+[[lean_lib]]
+name = "GoldbachUnconditional"
+srcDir = "lean"
+roots = ["Goldbach.Unconditional"]
+
+[[lean_lib]]
+name = "Goldbach29_225"
+srcDir = "lean"
+roots = ["Goldbach.ClassicalForm225", "Goldbach.DoubleSieve6Compact225"]
+
+[[lean_lib]]
+name = "Goldbach19_150"
+srcDir = "lean"
+roots = ["Goldbach.DoubleSieve7Data150Endpoint", "Goldbach.Published.Spectral150"]
+
+[[lean_lib]]
+name = "Goldbach"
+srcDir = "lean"
+globs = ["Goldbach.+"]
+
+# Two earlier milestones (exponents 23/160 and 1/7); certificate modules need up to 29 GB each. See lean/heavy/README.md.
+[[lean_lib]]
+name = "GoldbachMilestones"
+srcDir = "lean/heavy"
+roots = ["Goldbach.Unconditional.Milestones"]
+
+# --- Vendored compact GRH proof (backported to Lean v4.33.1) ---
+
+[[lean_lib]]
+name = "GRHCompact"
+srcDir = "lean/vendor/grh-compact/src"
+roots = ["Statements", "Main"]
+globs = ["Statements", "Main", "Lib.+", "New.+"]
+moreLeanArgs = ["--tstack=400000"]
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, pp.unicode.fun = true, maxHeartbeats = 4000000}
+
+# --- Vendored explicit-formula / zero-count library subset (481 modules) ---
+
+[[lean_lib]]
+name = "VendorReleaseLib"
+srcDir = "lean/vendor/release-lib"
+globs = ["Development.+", "Formalism.+", "Lemmata.+", "ReciprocityTheory.+"]
+moreLeanArgs = ["--tstack=400000"]
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, pp.unicode.fun = true, maxHeartbeats = 4000000}
+
+# --- Vendored companion bridge modules (105 modules) ---
+
+[[lean_lib]]
+name = "VendorBridge"
+srcDir = "lean/vendor/bridge"
+roots = [
+  "GoldbachBridge",
+  "GRHCharacterSum",
+  "GRHPrimeWindows",
+  "GoldbachPrimeReciprocalWindow",
+  "MellinAPClasses",
+  "MellinCenterGeometry",
+  "MellinFejer",
+  "MellinFejerGram",
+  "MellinGoldbachDensity",
+  "MellinGoldbachWeights",
+  "MellinGoodPrimeRows",
+  "MellinGoodPrimeRowsFinite",
+  "MellinGridCover",
+  "MellinGridEnergy",
+  "MellinGridGram",
+  "MellinMeanPrimePairs",
+  "MellinPairedCenters",
+  "MellinPrimeCenters",
+  "MellinPrimeCentersFinite",
+  "MellinReflectedSurvivors",
+  "MellinRichWindows",
+  "MellinSharpEnergy",
+  "MellinSpectralGrid",
+  "MellinSquareBinRow",
+  "MellinSurvivingCenters",
+  "MellinTailEnergy",
+  "MellinZeroBins",
+  "MellinZeroWindow",
+  "MellinZeroWindowCoefficients",
+  "MellinZetaStrip",
+  "MovingGoldbach",
+  "MovingGoldbachDensity",
+  "PositiveWindowDensity",
+  "ProgressionGoldbachDensity",
+  "ProgressionPairMaximum",
+  "ProgressionPrimeIntervals",
+  "ShiftedPairSieve",
+  "ShortGoldbachDensity",
+  "ShortMultiplierMoment",
+  "ShortPrimeIntervals",
+]
+globs = ["GoldbachBridge.+", "GoldbachBridge", "GRHCharacterSum", "GRHPrimeWindows", "GoldbachPrimeReciprocalWindow", "MellinAPClasses", "MellinCenterGeometry", "MellinFejer", "MellinFejerGram", "MellinGoldbachDensity", "MellinGoldbachWeights", "MellinGoodPrimeRows", "MellinGoodPrimeRowsFinite", "MellinGridCover", "MellinGridEnergy", "MellinGridGram", "MellinMeanPrimePairs", "MellinPairedCenters", "MellinPrimeCenters", "MellinPrimeCentersFinite", "MellinReflectedSurvivors", "MellinRichWindows", "MellinSharpEnergy", "MellinSpectralGrid", "MellinSquareBinRow", "MellinSurvivingCenters", "MellinTailEnergy", "MellinZeroBins", "MellinZeroWindow", "MellinZeroWindowCoefficients", "MellinZetaStrip", "MovingGoldbach", "MovingGoldbachDensity", "PositiveWindowDensity", "ProgressionGoldbachDensity", "ProgressionPairMaximum", "ProgressionPrimeIntervals", "ShiftedPairSieve", "ShortGoldbachDensity", "ShortMultiplierMoment", "ShortPrimeIntervals"]
+
+# --- Vendored PrimeNumberTheoremAnd subset (6 modules, blueprint annotations removed) ---
+
+[[lean_lib]]
+name = "PrimeNumberTheoremAnd"
+srcDir = "lean/vendor/pnt"
+globs = ["PrimeNumberTheoremAnd.+"]
